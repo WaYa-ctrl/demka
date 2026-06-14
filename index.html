@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Китай Логистика 765 — редизайн</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  .site{font-family:'Inter',sans-serif;color:#1a1a2e;background:#f8f8fb;width:100%;overflow:hidden}
+  
+  .nav{background:#0d1b3e;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:64px}
+  .logo-wrap{display:flex;align-items:center;gap:10px}
+  .logo-icon{width:36px;height:36px;background:#e63946;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px}
+  .logo-text{font-family:'Montserrat',sans-serif;font-weight:800;color:#fff;font-size:15px;line-height:1.15}
+  .logo-sub{font-size:9px;font-weight:400;color:#8899bb;letter-spacing:1.5px;text-transform:uppercase}
+  .nav-links{display:flex;gap:2rem;list-style:none}
+  .nav-links a{color:#aab4cc;font-size:13px;text-decoration:none}
+  .nav-cta{background:#e63946;color:#fff;border:none;border-radius:6px;padding:8px 18px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif}
+  
+  .hero{background:linear-gradient(135deg,#0d1b3e 0%,#162550 60%,#1a305a 100%);padding:4rem 2rem 3rem;position:relative;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;opacity:0.04;background-image:repeating-linear-gradient(0deg,transparent,transparent 40px,#fff 40px,#fff 41px),repeating-linear-gradient(90deg,transparent,transparent 40px,#fff 40px,#fff 41px)}
+  .hero-content{position:relative;max-width:700px}
+  .hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(230,57,70,.15);border:1px solid rgba(230,57,70,.3);border-radius:20px;padding:5px 14px;margin-bottom:1.25rem}
+  .hero-badge span{color:#e63946;font-size:12px;font-weight:600;letter-spacing:.5px;text-transform:uppercase}
+  .hero h1{font-family:'Montserrat',sans-serif;font-weight:900;font-size:2.4rem;color:#fff;line-height:1.1;margin-bottom:1rem}
+  .hero h1 em{color:#e63946;font-style:normal}
+  .hero p{color:#8899bb;font-size:15px;line-height:1.7;max-width:520px;margin-bottom:1.75rem}
+  
+  .hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+  .btn-primary{background:#e63946;color:#fff;border:none;border-radius:8px;padding:13px 26px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:background .2s}
+  .btn-primary:hover{background:#c1121f}
+  .btn-secondary{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:13px 26px;font-size:14px;font-weight:500;cursor:pointer;font-family:'Inter',sans-serif;transition:border-color .2s}
+  .btn-secondary:hover{border-color:rgba(255,255,255,.5)}
+  
+  .hero-stats{display:flex;gap:2.5rem;margin-top:2.5rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,.08);flex-wrap:wrap}
+  .stat-n{font-family:'Montserrat',sans-serif;font-weight:800;font-size:2rem;color:#fff}
+  .stat-l{font-size:12px;color:#6677aa;margin-top:2px}
+  .section{padding:3rem 2rem}
+  .section-label{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#e63946;margin-bottom:.5rem}
+  .section-title{font-family:'Montserrat',sans-serif;font-weight:800;font-size:1.8rem;color:#0d1b3e;margin-bottom:.75rem}
+  .section-sub{color:#667;font-size:15px;max-width:500px;line-height:1.65}
+  .delivery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:1.75rem}
+  .d-card{background:#fff;border-radius:12px;padding:1.25rem;border:1px solid #eaeaf0;transition:transform .2s,box-shadow .2s;cursor:pointer}
+  .d-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+  .d-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;font-size:20px}
+  .d-mode{font-weight:700;font-size:14px;color:#0d1b3e;margin-bottom:4px}
+  .d-time{font-size:12px;color:#e63946;font-weight:600;margin-bottom:4px}
+  .d-price{font-size:11px;color:#889;background:#f4f4f8;padding:3px 8px;border-radius:4px;display:inline-block}
+  
+  .process{background:#0d1b3e;padding:3rem 2rem}
+  .process .section-title{color:#fff}
+  .process .section-sub{color:#8899bb}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin-top:1.75rem}
+  .step{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:1.25rem}
+  .step-num{width:30px;height:30px;background:#e63946;border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Montserrat',sans-serif;font-weight:800;font-size:13px;color:#fff;margin-bottom:.75rem}
+  .step h3{font-size:13px;font-weight:600;color:#fff;margin-bottom:.4rem}
+  .step p{font-size:12px;color:#6677aa;line-height:1.6}
+  .perks{background:#fff;padding:3rem 2rem}
+  .perks-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:1.75rem}
+  .perk{padding:1.25rem;border-radius:12px;background:#f8f8fb;border:1px solid #eaeaf0}
+  .perk-icon{font-size:22px;margin-bottom:.6rem}
+  .perk h3{font-size:13px;font-weight:600;color:#0d1b3e;margin-bottom:.3rem}
+  .perk p{font-size:12px;color:#778;line-height:1.6}
+  .cta-band{background:linear-gradient(135deg,#e63946,#c1121f);padding:2.5rem 2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem}
+  .cta-band h2{font-family:'Montserrat',sans-serif;font-weight:800;font-size:1.4rem;color:#fff}
+  .cta-band p{color:rgba(255,255,255,.75);font-size:13px;margin-top:3px}
+  .btn-white{background:#fff;color:#e63946;border:none;border-radius:8px;padding:13px 26px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif}
+  
+  .footer{background:#0a1428;padding:4rem 2rem 2rem;color:#8899bb;font-size:13px}
+  .f-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2.5rem;margin-bottom:3rem}
+  .f-col h4{color:#fff;font-family:'Montserrat',sans-serif;font-weight:700;font-size:15px;margin-bottom:1.25rem;text-transform:uppercase;letter-spacing:.5px}
+  .f-col p{margin-bottom:.75rem;line-height:1.6}
+  .f-col strong{color:#fff;font-weight:600}
+  .f-contact-link{display:inline-block;color:#e63946;font-weight:700;text-decoration:none;font-size:18px;margin-bottom:.5rem;letter-spacing:.5px;transition:color .2s}
+  .f-contact-link:hover{color:#fff}
+  .f-email-link{color:#8899bb;text-decoration:none;display:inline-block;margin-bottom:1.25rem;transition:color .2s}
+  .f-email-link:hover{color:#fff}
+  .f-socials{display:flex;gap:12px;margin-top:1.5rem;flex-wrap:wrap;align-items:center}
+  .btn-call-pill{background:linear-gradient(90deg,#38d6e3,#38bdf8);border:none;border-radius:30px;padding:0 24px;height:42px;display:inline-flex;align-items:center;justify-content:center;color:#fff;cursor:pointer;transition:transform .25s ease,box-shadow .25s ease}
+  .btn-call-pill:hover{transform:translateY(-4px);box-shadow:0 6px 16px rgba(56,189,248,.4)}
+  .btn-call-pill svg{width:18px;height:18px;fill:currentColor}
+  .f-soc-link{width:42px;height:42px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;transition:all .25s ease;text-decoration:none}
+  .f-soc-link:hover{transform:translateY(-4px);box-shadow:0 6px 16px rgba(0,0,0,.3)}
+  .soc-vk{background:#54769f}
+  .soc-email{background:#3b82f6}
+  .soc-chat{background:#000000}
+  .soc-tg{background:#38bdf8}
+  .soc-ya{background:#ef4444}
+  .f-soc-link svg{width:20px;height:20px;fill:currentColor;display:block}
+  .f-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.08);font-size:12px}
+  .f-bottom-links{display:flex;gap:1.5rem;flex-wrap:wrap}
+  .f-bottom-links a{color:#8899bb;text-decoration:none;transition:color .2s}
+  .f-bottom-links a:hover{color:#fff}
+
+  .overlay{position:fixed;inset:0;background:rgba(10,20,50,.7);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:999;padding:1rem}
+  .overlay.active{display:flex}
+  .modal{background:#fff;border-radius:16px;width:100%;max-width:520px;max-height:90vh;overflow-y:auto;box-shadow:0 24px 64px rgba(0,0,0,.3)}
+  .modal-header{background:linear-gradient(135deg,#0d1b3e,#162550);padding:1.5rem 1.75rem;border-radius:16px 16px 0 0;display:flex;align-items:flex-start;justify-content:space-between}
+  .modal-header h2{font-family:'Montserrat',sans-serif;font-weight:800;font-size:1.3rem;color:#fff;line-height:1.2}
+  .modal-header p{color:#8899bb;font-size:13px;margin-top:5px}
+  .modal-close{background:rgba(255,255,255,.1);border:none;border-radius:8px;width:32px;height:32px;color:#fff;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-left:1rem;line-height:1;transition:background .2s}
+  .modal-close:hover{background:rgba(255,255,255,.2)}
+  .modal-body{padding:1.5rem 1.75rem}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  
+  /* СТИЛИ ФОРМЫ: КНОПКИ, ПОЛЯ, ВКЛАДКИ */
+  .form-group{margin-bottom:14px}
+  .form-group label{display:block;font-size:12px;font-weight:600;color:#556;margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px}
+  .form-group input,.form-group textarea{width:100%;background:#f8f8fb;border:1.5px solid #e2e2ec;border-radius:8px;padding:10px 13px;font-size:14px;font-family:'Inter',sans-serif;color:#1a1a2e;outline:none;transition:border-color .2s}
+  .form-group input:focus,.form-group textarea:focus{border-color:#e63946;background:#fff}
+  .form-group textarea{resize:vertical;min-height:60px}
+  .contact-choice{display:flex;gap:10px;margin-top:2px}
+  .choice-btn{flex:1;padding:10px;border-radius:8px;border:1.5px solid #e2e2ec;background:#f8f8fb;font-size:13px;font-weight:500;color:#556;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s;text-align:center}
+  .choice-btn.active{border-color:#e63946;background:#fff5f6;color:#e63946;font-weight:600}
+  .modal-submit{width:100%;background:#e63946;color:#fff;border:none;border-radius:10px;padding:14px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;margin-top:6px;transition:background .2s}
+  .modal-submit:hover{background:#c1121f}
+  .modal-disclaimer{font-size:11px;color:#aab;text-align:center;margin-top:10px;line-height:1.5}
+  .modal-tabs{display:flex;border-bottom:1px solid #eaeaf0;margin-bottom:1.25rem}
+  .tab-btn{flex:1;padding:10px;font-size:13px;font-weight:600;color:#889;background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s;margin-bottom:-1px}
+  .tab-btn.active{color:#e63946;border-bottom-color:#e63946}
+  .tab-content{display:none}
+  .tab-content.active{display:block}
+
+  /* Supplier modal */
+  .modal2{display:none}
+  .modal2.active{display:block}
+
+  /* WATERMARK OVERLAY (ЗАЩИТА) */
+  .watermark {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg width='350' height='250' xmlns='http://www.w3.org/2000/svg'%3E%3Ctext x='50%25' y='50%25' transform='rotate(-35 175 125)' fill='rgba(120,130,150,0.25)' font-family='sans-serif' font-size='32' font-weight='900' text-anchor='middle'%3E@sellerrmb%3C/text%3E%3C/svg%3E");
+    background-repeat: repeat;
+  }
+  .no-copy {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+  }
+</style>
+
+<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Китай Логистика 765 — редизайн с рабочими формами</h2>
+
+</head>
+<body class="no-copy">
+
+<!-- ВОДЯНОЙ ЗНАК (поверх всего) -->
+<div class="watermark"></div>
+
+<div class="site">
+  <nav class="nav">
+    <div class="logo-wrap">
+      <div class="logo-icon">🚢</div>
+      <div>
+        <div class="logo-text">КИТАЙ ЛОГИСТИКА</div>
+        <div class="logo-sub">cargo 765</div>
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#">Доставка</a></li>
+      <li><a href="#">О нас</a></li>
+      <li><a href="#">Отзывы</a></li>
+    </ul>
+    <button class="nav-cta" onclick="openModal('calc')">Рассчитать</button>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-badge"><span>⚡ 8 лет на рынке</span></div>
+      <h1>Доставка грузов<br>из <em>Китая</em> под ключ</h1>
+      <p>Выкуп, проверка качества, таможенное оформление и доставка в любой город России.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="openModal('calc')">Рассчитать доставку</button>
+        <button class="btn-secondary" onclick="openModal('supplier')">Найти поставщика</button>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-n">8</div><div class="stat-l">лет опыта</div></div>
+        <div><div class="stat-n">100%</div><div class="stat-l">точно в срок</div></div>
+        <div><div class="stat-n">3</div><div class="stat-l">страны</div></div>
+        <div><div class="stat-n">2</div><div class="stat-l">склада в Китае</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:#f8f8fb">
+    <div class="section-label">Виды доставки</div>
+    <div class="section-title">Выберите способ перевозки</div>
+    <div class="delivery-grid">
+      <div class="d-card" onclick="openModal('calc')">
+        <div class="d-icon" style="background:#e8f4fd">🚂</div>
+        <div class="d-mode">Ж/Д</div>
+        <div class="d-time">35–40 дней</div>
+        <div class="d-price">от $0.3/кг</div>
+      </div>
+      <div class="d-card" onclick="openModal('calc')">
+        <div class="d-icon" style="background:#fff3e0">✈️</div>
+        <div class="d-mode">Авиа</div>
+        <div class="d-time">2–7 дней</div>
+        <div class="d-price">от $8/кг</div>
+      </div>
+      <div class="d-card" onclick="openModal('calc')">
+        <div class="d-icon" style="background:#e8f5e9">🚚</div>
+        <div class="d-mode">Авто обычное</div>
+        <div class="d-time">25–30 дней</div>
+        <div class="d-price">от $1/кг</div>
+      </div>
+      <div class="d-card" onclick="openModal('calc')">
+        <div class="d-icon" style="background:#fce4ec">🚛</div>
+        <div class="d-mode">Авто быстрое</div>
+        <div class="d-time">15–22 дня</div>
+        <div class="d-price">от $1.4/кг</div>
+      </div>
+      <div class="d-card" onclick="openModal('calc')">
+        <div class="d-icon" style="background:#ede7f6">⚡</div>
+        <div class="d-mode">Авто экспресс</div>
+        <div class="d-time">8–13 дней</div>
+        <div class="d-price">от $1.8/кг</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="process">
+    <div class="section-label" style="color:#e63946">Как это работает</div>
+    <div class="section-title">Процесс доставки</div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><h3>Заявка и поставщик</h3><p>Оставляете заявку, при необходимости находим поставщика.</p></div>
+      <div class="step"><div class="step-num">2</div><h3>Инвойс и расчёт</h3><p>Получаем инвойс, делаем расчёт в рублях. Проверка и упаковка.</p></div>
+      <div class="step"><div class="step-num">3</div><h3>Оплата и таможня</h3><p>Наличными или безналично. Полное таможенное оформление.</p></div>
+      <div class="step"><div class="step-num">4</div><h3>Доставка до вас</h3><p>Уведомляем за день. Доставляем по всей России в срок.</p></div>
+    </div>
+  </section>
+
+  <section class="perks">
+    <div class="section-label">Почему мы</div>
+    <div class="section-title">Наши преимущества</div>
+    <div class="perks-grid">
+      <div class="perk"><div class="perk-icon">🔍</div><h3>Проверка качества</h3><p>Проверяем товар на брак и пересчитываем перед отправкой</p></div>
+      <div class="perk"><div class="perk-icon">📄</div><h3>Документы</h3><p>Полное таможенное оформление и договор поставки</p></div>
+      <div class="perk"><div class="perk-icon">📦</div><h3>Экспортная упаковка</h3><p>Обрешётка, влагозащита, переупаковка — всё включено</p></div>
+      <div class="perk"><div class="perk-icon">🛡️</div><h3>Страхование</h3><p>Страховка на груз по желанию клиента</p></div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <div>
+      <h2>Закажите доставку прямо сейчас</h2>
+      <p>Получите бесплатный расчёт в течение 30 минут</p>
+    </div>
+    <button class="btn-white" onclick="openModal('calc')">Оставить заявку</button>
+  </div>
+
+  <footer class="footer">
+    <div class="f-grid">
+      <div class="f-col">
+        <div class="logo-wrap" style="margin-bottom: 1.5rem;">
+          <div class="logo-icon">🚢</div>
+          <div>
+            <div class="logo-text">КИТАЙ ЛОГИСТИКА</div>
+            <div class="logo-sub">cargo 765</div>
+          </div>
+        </div>
+        <p>Надежная доставка грузов из Китая в Россию под ключ. Выкуп, проверка, таможенное оформление и логистика.</p>
+        
+        <div class="f-socials">
+          <button class="btn-call-pill" onclick="openModal('call')" title="Заказать звонок">
+            <svg viewBox="0 0 24 24"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg>
+          </button>
+          
+          <a href="https://vk.com/cargochina765" target="_blank" class="f-soc-link soc-vk" title="ВКонтакте">
+            <svg viewBox="0 0 24 24" style="width: 20px; height: 20px; fill: currentColor;">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M21.233 7.64c.148-.485 0-.85-.705-.85h-2.404c-.595 0-.882.31-1.033.65 0 0-1.226 2.92-2.955 4.82-.562.552-.818.728-1.118.728-.15 0-.374-.175-.374-.677V7.64c0-.583-.173-.838-.668-.838h-3.69c-.365 0-.584.266-.584.515 0 .535.816.66 .9 2.167v3.272c0 .736-.136.87-.435.87-.8 0-2.73-2.94-3.877-6.31-.22-.582-.45-.826-1.05-.826H1.72c-.675 0-.814.31-.814.65 0 .624.82 3.73 3.834 7.854 2.008 2.82 4.927 4.346 7.585 4.346 1.597 0 1.8-.35 1.8-.957v-2.22c0-.66.143-.79.645-.79.374 0 1.026.183 2.535 1.597 1.723 1.684 2.005 2.443 2.854 2.443h2.405c.674 0 1.012-.33.817-.984-.214-.64-1.016-1.53-2.064-2.66-1.103-1.21-2.414-2.415-2.842-3.036-.563-.78-.4-1.11 0-1.73.001-.003 4.93-6.804 5.06-7.64z"/>
+            </svg>
+          </a>
+          
+          <a href="mailto:logistic-company.pro@yandex.ru" class="f-soc-link soc-email" title="Написать на Email">
+            <svg viewBox="0 0 24 24" style="width: 20px; height: 20px; fill: currentColor;"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </a>
+          <a href="https://wa.me/79263039500" target="_blank" class="f-soc-link soc-chat" title="Написать в чат">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 5.92 2 10.75c0 2.8 1.54 5.27 3.88 6.83L5 22l3.66-1.94c1.04.28 2.14.44 3.34.44 5.52 0 10-3.92 10-8.75S17.52 2 12 2z"/></svg>
+          </a>
+          <a href="https://t.me/CargoChina765" target="_blank" class="f-soc-link soc-tg" title="Telegram">
+            <svg viewBox="0 0 24 24"><path d="M21.93 3.27a1.64 1.64 0 0 0-1.76-.23l-17.5 6.67a1.66 1.66 0 0 0-.12 3.03l4.63 1.65 11.2-7.5c.34-.23.8.06.55.38l-9.13 8.35v3.83a1.53 1.53 0 0 0 2.6 1.07l3-3.13 5.07 3.75a1.67 1.67 0 0 0 2.65-1.07l3.25-15.5a1.64 1.64 0 0 0-1.44-1.3z"/></svg>
+          </a>
+          <a href="https://yandex.ru/profile/95842672539?lang=ru" target="_blank" class="f-soc-link soc-ya" title="Яндекс Карты">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          </a>
+        </div>
+      </div>
+      
+      <div class="f-col">
+        <h4>Наши контакты</h4>
+        <a href="tel:+79263039500" class="f-contact-link">+7 (926) 303-95-00</a><br>
+        <a href="mailto:logistic-company.pro@yandex.ru" class="f-email-link">logistic-company.pro@yandex.ru</a>
+        <p><strong>Время работы:</strong><br> 9:00 — 21:00 ПН-СБ</p>
+      </div>
+
+      <div class="f-col">
+        <h4>Склад в Иу</h4>
+        <p><strong>Город Иу</strong></p>
+        <p>№ 1117, Юнцзюнь-роуд, город Иу, город Цзиньхуа, провинция Чжэцзян, Российская грузовая линия (765) во дворе Шенди, г-н Чжан</p>
+      </div>
+
+      <div class="f-col">
+        <h4>Склад в Гуанчжоу</h4>
+        <p><strong>Город Гуанчжоу</strong></p>
+        <p>Фошань, район Нанхай, городок Лишуй, деревня Чжоу, складской парк «Да Гуань Цзя», корпус В1, Ли Вэньцюань, склад № 765</p>
+      </div>
+    </div>
+
+    <div class="f-bottom">
+      <div class="footer-copy">© 2026 Китай Логистика 765. Все права защищены.</div>
+      <div class="f-bottom-links">
+        <a href="#">Политика конфиденциальности</a>
+        <a href="#">Пользовательское соглашение</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- MODAL OVERLAY -->
+<div class="overlay" id="overlay" onclick="handleOverlayClick(event)">
+  <div class="modal" id="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <div>
+        <h2 id="modal-title">Рассчитать доставку</h2>
+        <p id="modal-desc">Заполните данные — пришлём расчёт в течение 30 минут</p>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <!-- TABS -->
+      <div class="modal-tabs" id="modal-tabs">
+        <button class="tab-btn active" onclick="switchTab('calc')">📦 Расчёт доставки</button>
+        <button class="tab-btn" onclick="switchTab('call')">📞 Заказать звонок</button>
+      </div>
+
+      <!-- TAB: CALC -->
+      <div class="tab-content active" id="tab-calc">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Имя</label>
+            <input type="text" placeholder="Ваше имя">
+          </div>
+          <div class="form-group">
+            <label>Телефон</label>
+            <input type="tel" placeholder="+7 (___) ___-__-__">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="example@mail.ru">
+        </div>
+        <div class="form-group">
+          <label>Название товара</label>
+          <input type="text" placeholder="Например: одежда, электроника, мебель...">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Вес / кг</label>
+            <input type="number" placeholder="0">
+          </div>
+          <div class="form-group">
+            <label>Объём / м³</label>
+            <input type="number" placeholder="0.00">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Ссылка на товар</label>
+          <input type="url" placeholder="https://...">
+        </div>
+        <div class="form-group">
+          <label>Как с вами связаться?</label>
+          <div class="contact-choice">
+            <button class="choice-btn active" onclick="setContact(this)">📞 Позвонить</button>
+            <button class="choice-btn" onclick="setContact(this)">💬 Написать</button>
+            <button class="choice-btn" onclick="setContact(this)">✉️ Email</button>
+          </div>
+        </div>
+        <button class="modal-submit">Отправить заявку →</button>
+        <div class="modal-disclaimer">Нажимая «Отправить», вы соглашаетесь на обработку персональных данных</div>
+      </div>
+
+      <!-- TAB: CALL -->
+      <div class="tab-content" id="tab-call">
+        <p style="font-size:13px; color:#667; margin-bottom:1.25rem; line-height:1.5;">Укажите пожалуйста ваш номер телефона и мы позвоним вам в течении дня с 9:00 до 21:00</p>
+        <div class="form-group">
+          <label>Имя</label>
+          <input type="text" placeholder="Введите Имя">
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="Введите Email">
+        </div>
+        <div class="form-group">
+          <label>Номер телефона</label>
+          <input type="tel" placeholder="Введите номер телефона">
+        </div>
+        <button class="modal-submit" style="background:#fff; color:#e63946; border:1.5px solid #e63946; margin-top:10px;">ЗАКАЗАТЬ ЗВОНОК</button>
+        <div class="modal-disclaimer">Нажимая «Заказать звонок» вы соглашаетесь на обработку персональных данных</div>
+      </div>
+
+      <!-- TAB: SUPPLIER -->
+      <div class="tab-content" id="tab-supplier" style="display:none">
+        <div class="form-group">
+          <label>Ваше имя</label>
+          <input type="text" placeholder="Ваше имя">
+        </div>
+        <div class="form-group">
+          <label>Телефон</label>
+          <input type="tel" placeholder="+7 (___) ___-__-__">
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="example@mail.ru">
+        </div>
+        <div class="form-group">
+          <label>Название товара</label>
+          <input type="text" placeholder="Что ищем?">
+        </div>
+        <div class="form-group">
+          <label>Сообщение / Telegram</label>
+          <textarea placeholder="Доп. требования или ваш @telegram..."></textarea>
+        </div>
+        <button class="modal-submit">Найти поставщика →</button>
+        <div class="modal-disclaimer">Пришлём файл с лучшими поставщиками по 5 критериям</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function openModal(type) {
+  document.getElementById('overlay').classList.add('active');
+  const tabs = document.getElementById('modal-tabs');
+  
+  if (type === 'supplier') {
+    tabs.style.display = 'none';
+    document.getElementById('modal-title').textContent = 'Поиск поставщика';
+    document.getElementById('modal-desc').textContent = 'Найдём лучших поставщиков по 5 критериям';
+    ['tab-calc','tab-call'].forEach(id => { document.getElementById(id).className = 'tab-content'; });
+    const sup = document.getElementById('tab-supplier');
+    sup.style.display = 'block';
+    sup.className = 'tab-content active';
+  } else {
+    tabs.style.display = 'flex';
+    document.getElementById('tab-supplier').style.display = 'none';
+    document.getElementById('tab-supplier').className = 'tab-content';
+    
+    if (type === 'call') {
+      document.getElementById('modal-title').textContent = 'Закажите звонок';
+      document.getElementById('modal-desc').textContent = 'Оставьте контакты и мы перезвоним';
+      switchTab('call');
+    } else {
+      document.getElementById('modal-title').textContent = 'Рассчитать доставку';
+      document.getElementById('modal-desc').textContent = 'Заполните данные — пришлём расчёт в течение 30 минут';
+      switchTab('calc');
+    }
+  }
+}
+function closeModal() {
+  document.getElementById('overlay').classList.remove('active');
+}
+function handleOverlayClick(e) {
+  if (e.target === document.getElementById('overlay')) closeModal();
+}
+function switchTab(t) {
+  document.querySelectorAll('.tab-btn').forEach((b,i) => b.classList.toggle('active', (i===0&&t==='calc')||(i===1&&t==='call')));
+  ['tab-calc','tab-call'].forEach(id => {
+    document.getElementById(id).className = 'tab-content' + (id==='tab-'+t ? ' active' : '');
+  });
+}
+function setContact(el) {
+  el.closest('.contact-choice').querySelectorAll('.choice-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+}
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal(); });
+</script>
+
+</body>
+</html>
